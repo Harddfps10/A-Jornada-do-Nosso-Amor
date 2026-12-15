@@ -3,42 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>A Jornada do Nosso Amor</title>
+  <title>Reino dos Corações</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <button id="btn-som" class="som" aria-label="Ligar ou desligar a música">🔊</button>
   <div id="banner" class="banner" role="status"></div>
-
   <main id="app">
     <section id="tela-inicio" class="tela ativa">
-      <div class="emblema" aria-hidden="true">❤️</div>
+      <div class="logo" aria-hidden="true">💖</div>
       <h1 id="titulo"></h1>
       <p id="subtitulo" class="sub"></p>
       <p id="contador" class="contador"></p>
-      <button id="btn-comecar" class="btn">Começar a jornada</button>
+      <button id="btn-comecar" class="btn">Começar a aventura</button>
       <button id="btn-reiniciar" class="btn-link" hidden>Recomeçar do zero</button>
       <p class="dica">📱 Jogue com o celular deitado (modo paisagem)</p>
     </section>
 
     <section id="tela-jogo" class="tela">
       <canvas id="tela-canvas" width="640" height="360"></canvas>
-      <div class="hud">
-        <span id="h-vida"></span><span id="h-fase"></span>
-        <span class="hud-dir"><span id="h-moedas"></span><button id="b-pocao" class="mini"></button><button id="b-troca" class="mini"></button></span>
-      </div>
+      <div class="hud"><span id="h-vida"></span><span id="h-fase"></span><span id="h-estrelas"></span></div>
       <div id="zona-esq"></div>
       <div id="stick-l" class="stick"><i></i></div>
-      <div id="stick-aim" class="stick fixo" aria-label="Mira"><i></i><span>🎯 MIRAR</span></div>
-      <div class="pad dir">
-        <button class="gb dsh" id="b-dash">💨<span>Dash</span></button>
-        <button class="gb esc" id="b-escudo" hidden>🛡️<span>Escudo</span></button>
-        <button class="gb pular" id="b-pular">⬆️<span>Pular</span></button>
+      <div class="pad">
+        <button class="gb atq" id="b-atacar" aria-label="Atacar">⚔️<span>Atacar</span></button>
+        <button class="gb pul" id="b-pular" aria-label="Pular">⬆️<span>Pular</span></button>
       </div>
-      <button id="b-entrar" class="entrar" hidden>ENTRAR ▶</button>
       <div id="aviso" class="aviso"></div>
       <div class="girar">📱↻<br>Gire o celular para jogar</div>
     </section>
@@ -46,8 +39,7 @@
     <section id="tela-bilhete" class="tela">
       <button id="coracao" class="coracao-btn"><span class="cor-emoji">❤️</span><span>Toque no coração para abrir</span></button>
       <div id="bilhete" class="caixa" hidden>
-        <figure id="foto-box" class="polaroid" hidden><img id="foto" alt="Foto de nós dois"><figcaption id="foto-data"></figcaption></figure>
-        <p id="intro-txt" class="intro" hidden></p>
+        <figure id="foto-box" class="polaroid" hidden><img id="foto" alt="Foto de nós dois"></figure>
         <p id="prog-q" class="prog"></p>
         <h2 id="pergunta"></h2>
         <div id="opcoes" class="opcoes"></div>
@@ -56,19 +48,12 @@
       </div>
     </section>
 
-    <section id="tela-loja" class="tela">
-      <h1>🛒 Loja do Mercador</h1>
-      <p id="loja-moedas" class="contador"></p>
-      <h2>Armas</h2><div id="loja-armas" class="grade"></div>
-      <h2>Poções</h2><div id="loja-pocoes" class="grade"></div>
-      <button id="btn-loja-ok" class="btn">Continuar ▶</button>
-    </section>
-
     <section id="tela-fim" class="tela">
-      <div class="emblema" aria-hidden="true">👑</div>
+      <div class="logo" aria-hidden="true">👑</div>
       <figure id="foto-final-box" class="polaroid polaroid-final" hidden><img id="foto-final" alt="Foto de nós dois"></figure>
       <h1 id="fim-titulo"></h1>
       <p id="fim-texto" class="sub"></p>
+      <p id="fim-stats" class="contador"></p>
       <button id="btn-jogar-de-novo" class="btn">Jogar de novo</button>
     </section>
   </main>
