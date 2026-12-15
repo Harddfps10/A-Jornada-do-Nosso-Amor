@@ -1,0 +1,91 @@
+:root{--tinta:#1a1008;--papel:#f3e2b8;--vermelho:#d6352b;--ouro:#f2b632;--creme:#fff3d6;--menta:#5fb58a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#2a1c14}
+body{font-family:"Nunito",system-ui,sans-serif;color:var(--creme);line-height:1.5;overflow-x:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#4a3224,#241810 75%) fixed;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Rye","Nunito",serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(1.9rem,7vw,3rem);color:var(--ouro);margin:10px 0;text-shadow:3px 3px 0 var(--tinta)}
+h2{font-size:1.2rem;margin:14px 0 8px;color:var(--papel)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+#app{max-width:640px;margin:0 auto;padding:24px 16px 40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.tela{display:none;text-align:center}
+.tela.ativa{display:block;animation:entrar .4s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.emblema{font-size:4.5rem;display:inline-block;animation:bater 1.4s ease-in-out infinite}
+@keyframes bater{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.sub{max-width:46ch;margin:0 auto 12px;opacity:.9}
+.contador{margin-bottom:18px;font-weight:800;color:var(--menta)}
+.dica{font-size:.8rem;opacity:.6;margin-top:16px}
+.btn{font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;padding:13px 30px;border-radius:12px;border:3px solid var(--tinta);background:var(--vermelho);color:#fff;box-shadow:0 5px 0 var(--tinta);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
+.btn-link{display:block;margin:16px auto 0;background:none;border:0;color:var(--creme);opacity:.7;text-decoration:underline;font:inherit;cursor:pointer}
+
+/* ---- jogo (tela cheia, paisagem) ---- */
+#tela-jogo.ativa{position:fixed;inset:0;z-index:5;background:#000;animation:none;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tela-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.hud{position:absolute;top:calc(6px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1rem;text-shadow:2px 2px 0 var(--tinta);pointer-events:none}
+.hud-dir{display:flex;gap:8px;align-items:center;margin-right:54px;pointer-events:auto}
+.mini{font:inherit;font-weight:800;background:rgba(26,16,8,.75);color:var(--creme);border:2px solid var(--creme);border-radius:10px;padding:4px 9px;cursor:pointer;touch-action:none}
+#zona-esq{position:absolute;left:0;bottom:0;width:46%;height:80%;z-index:2;touch-action:none}
+.stick{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,243,214,.55);background:rgba(26,16,8,.35);z-index:3;touch-action:none;display:flex;align-items:center;justify-content:center}
+#stick-l{position:fixed;display:none;pointer-events:none}
+#stick-l.ativo{display:flex}
+.stick i{width:54px;height:54px;border-radius:50%;background:rgba(255,243,214,.6);border:2px solid #fff;pointer-events:none}
+.stick.fixo{right:calc(14px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:138px;height:138px;border-color:rgba(255,120,100,.8);background:rgba(214,53,43,.22)}
+.stick.fixo.ativo{background:rgba(214,53,43,.45)}
+.stick.fixo span{position:absolute;top:-20px;font-size:.65rem;font-weight:800;text-shadow:1px 1px 0 var(--tinta);pointer-events:none}
+.stick.fixo i{position:absolute}
+.pad{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-end;z-index:3}
+.pad.dir{right:calc(170px + env(safe-area-inset-right))}
+.em-mapa .pad.dir,.em-mapa #stick-aim{display:none}
+.entrar{position:absolute;right:calc(24px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));z-index:4;font:inherit;font-weight:800;font-size:1.2rem;padding:16px 26px;border-radius:14px;border:3px solid var(--tinta);background:var(--ouro);color:var(--tinta);box-shadow:0 5px 0 var(--tinta);touch-action:none;animation:bater 1.2s ease-in-out infinite}
+.aviso{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(26,16,8,.9);border:2px solid var(--ouro);color:var(--creme);font-weight:800;padding:8px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.aviso.mostrar{opacity:1}
+.gb{width:70px;height:70px;border-radius:50%;border:3px solid var(--creme);background:rgba(26,16,8,.55);color:var(--creme);font-family:inherit;font-size:1.6rem;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:pointer;opacity:.88}
+.gb span{font-size:.58rem;font-weight:800}
+.gb.ativo{background:rgba(214,53,43,.85);transform:scale(.93)}
+.pular{width:82px;height:82px}.dsh{width:60px;height:60px;font-size:1.3rem}.esc{width:62px;height:62px;font-size:1.4rem}
+.girar{display:none;position:absolute;inset:0;z-index:9;background:#1a1008;color:var(--ouro);font-family:"Rye",serif;font-size:1.6rem;text-align:center;align-items:center;justify-content:center;padding:20px}
+@media (orientation:portrait){#tela-jogo.ativa .girar{display:flex}}
+
+/* ---- banner ---- */
+.banner{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:"Rye",serif;font-size:clamp(1.5rem,6vw,2.6rem);color:var(--ouro);text-shadow:3px 3px 0 var(--tinta);white-space:pre-line;background:rgba(20,12,6,.85);opacity:0;pointer-events:none;transition:opacity .3s}
+.banner.mostrar{opacity:1}
+
+/* ---- coração + bilhete (fundo preto) ---- */
+#tela-bilhete.ativa{position:fixed;inset:0;z-index:6;background:#000;overflow-y:auto;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.coracao-btn{font:inherit;font-weight:800;font-size:1.1rem;background:none;border:0;color:var(--creme);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cor-emoji{font-size:9rem;line-height:1;filter:drop-shadow(0 0 28px rgba(214,53,43,.8));animation:bater 1.2s ease-in-out infinite}
+.caixa{width:100%;max-width:520px;background:rgba(255,243,214,.08);border:2px solid rgba(255,243,214,.25);border-radius:16px;padding:20px 16px;animation:entrar .5s ease both}
+.caixa h2{font-size:clamp(1.2rem,4.5vw,1.6rem);margin:6px 0 16px;color:var(--creme)}
+.opcoes{display:grid;gap:10px}
+.opcao{font:inherit;font-weight:700;text-align:left;cursor:pointer;padding:13px 15px;border-radius:12px;border:2px solid rgba(255,243,214,.3);background:rgba(255,243,214,.06);color:var(--creme)}
+.opcao:hover:not(:disabled){background:rgba(255,243,214,.16)}
+.opcao.certa{background:var(--menta);border-color:var(--menta);color:#0d2e20}
+.opcao.errada{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.feedback{min-height:1.6em;margin-top:12px;font-weight:800}
+.feedback.ok{color:var(--menta)}.feedback.erro{color:#ff7a70}
+.polaroid{background:#fff;padding:8px 8px 10px;border-radius:4px;width:min(260px,80%);margin:0 auto 14px;box-shadow:0 8px 18px rgba(0,0,0,.5);transform:rotate(-2deg);color:var(--tinta)}
+.polaroid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.polaroid figcaption{font-weight:800;font-size:.9rem;padding-top:6px}
+.polaroid-final{transform:rotate(2deg)}
+
+/* ---- loja ---- */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.item{background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:12px;padding:10px;box-shadow:0 4px 0 var(--tinta);display:flex;flex-direction:column;gap:4px;align-items:center}
+.item .ico{font-size:2.2rem}.item b{font-family:"Rye",serif;font-weight:400}.item small{font-size:.75rem;opacity:.8}
+.item button{font:inherit;font-weight:800;margin-top:4px;padding:6px 12px;border-radius:8px;border:2px solid var(--tinta);background:var(--ouro);cursor:pointer;width:100%}
+.item button:disabled{opacity:.45;cursor:not-allowed}
+.item.eq{background:#cfe8c0}
+#btn-loja-ok{margin-top:14px}
+
+.som{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:2px solid var(--creme);background:rgba(26,16,8,.75);color:#fff;font-size:1.1rem;cursor:pointer}
+.coracao{position:fixed;top:-40px;z-index:35;pointer-events:none;animation:cair linear forwards}
+@keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.emblema,.cor-emoji{animation:none}}
+
+.intro{background:rgba(242,182,50,.15);border:2px dashed var(--ouro);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:700}
+.prog{font-size:.8rem;opacity:.7;font-weight:800}
+.texto-box{display:flex;gap:8px;margin-top:6px}
+.texto-box input{flex:1;font:inherit;padding:12px;border-radius:10px;border:2px solid var(--creme);background:rgba(255,243,214,.1);color:var(--creme);min-width:0}
+.texto-box .btn{padding:10px 16px;font-size:1rem}
