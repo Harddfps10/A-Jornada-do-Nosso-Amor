@@ -6,8 +6,8 @@ const CONFIG = {
   titulo: "A Jornada do Nosso Amor",
   subtitulo: "Explore o mapa, derrote os monstros, ache as moedas escondidas e abra os corações para responder sobre a nossa história. 💖",
   inicioNamoro: "2025-03-24",   // ← troque pela data real do início do namoro (AAAA-MM-DD)
-  dificuldade: 1,               // 1 = normal · 0.8 = mais fácil · 1.2 = mais difícil
-  errarRefazFase: true,         // true: errar a pergunta de uma fase de 1 pergunta = refazer a fase
+  dificuldade: 0.8,               // 1 = normal · 0.8 = mais fácil · 1.2 = mais difícil
+  errorRefazFase: true,         // true: errar a pergunta de uma fase de 1 pergunta = refazer a fase
   tituloFinal: "Você conseguiu! 👑",
   textoFinal: "Agora vai falar com seu nenemzinho e vai pegar seus presentes kkkk.. 💖🎁",
   msgAcerto: "Certo! 💘",
@@ -77,10 +77,10 @@ const MUNDO_DA_FASE = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 5, 5];   // 0 camp
    ⚙️ 3) LOJA (armas até 8 moedas) E BALANCEAMENTO
    ===================================================== */
 const ARMAS = {
-  padrao: { nome: "Pistola Simples", ico: "🔫", dano: 10, cd: 0.3, preco: 0, desc: "Sua arma inicial" },
-  aco:    { nome: "Pistola de Aço", ico: "🔫", dano: 13, cd: 0.3, preco: 3, desc: "+30% de dano" },
-  aimbot: { nome: "Mira Automática", ico: "🎯", dano: 10, cd: 0.32, auto: true, preco: 6, desc: "A mira trava no inimigo" },
-  dupla:  { nome: "Pistola Dupla", ico: "🔫🔫", dano: 16, cd: 0.26, dupla: true, preco: 8, desc: "+60% de dano · a mais forte" }
+  padrao: { nome: "Pistola Simples", ico: "🔫", dano: 13, cd: 0.3, preco: 0, desc: "Sua arma inicial" },
+  aco:    { nome: "Pistola de Aço", ico: "🔫", dano: 15, cd: 0.3, preco: 3, desc: "+30% de dano" },
+  aimbot: { nome: "Mira Automática", ico: "🎯", dano: 17, cd: 0.32, auto: true, preco: 6, desc: "A mira trava no inimigo" },
+  dupla:  { nome: "Pistola Dupla", ico: "🔫🔫", dano: 19, cd: 0.26, dupla: true, preco: 8, desc: "+60% de dano · a mais forte" }
 };
 const ITENS = {
   escudo: { nome: "Escudo", ico: "🛡️", preco: 5, desc: "Defende e devolve o golpe" },
@@ -89,7 +89,7 @@ const ITENS = {
   elixir: { nome: "Elixir de Vida", ico: "✨", preco: 8, desc: "+1 coração máximo" }
 };
 const BAL = {
-  vidaInicial: 5, vidaMax: 8, invencivel: 1.2,
+  vidaInicial: 8, vidaMax: 12, invencivel: 1.2,
   velHeroi: 185, velMapa: 175, pulo: 590, grav: 1800, dashVel: 470, dashTempo: 0.17, dashCd: 0.8,
   monstros: 6, hpBase: (n) => (26 + 8 * n) * 1.3, velInim: (n) => 1 + 0.03 * n,
   bossHp: { mosquito: 700, cebola: 1300, gosma: 1800, dado: 2400, dragao: 3200, amor: 4200 },
